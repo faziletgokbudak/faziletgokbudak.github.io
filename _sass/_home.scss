@@ -1,0 +1,406 @@
+/*******************************************************************************
+ * Homepage & publication refresh
+ *
+ * One visual system for the whole homepage: a warm accent taken from the cover
+ * photo, flat sections divided by hairlines (no shadowed cards), quiet pill
+ * links, and timeline rows for experience/education. Remove the "home" import
+ * in assets/css/main.scss to revert everything here at once.
+ ******************************************************************************/
+
+// Accent: vivid green: fully saturated on white (3.1:1, accent text is weight 500), bright mint on dark (9:1), same hue
+:root {
+  --global-theme-color: #00a84f;
+  --global-hover-color: #00a84f;
+  --home-accent-on-white: #0b8e48; // venue tags sit on a white pill in both modes
+}
+
+html[data-theme="dark"] {
+  --global-theme-color: #42d787;
+  --global-hover-color: #42d787;
+}
+
+/* ---------- base ---------- */
+
+// dark mode on (near) black instead of the dark purple
+html[data-theme="dark"] {
+  --global-bg-color: #0a0a0a;
+}
+
+// links in the (light-weight) body text get a little more weight to carry the colour
+.post article a {
+  font-weight: 400;
+}
+
+/* ---------- cover photo ---------- */
+
+.home-cover {
+  position: relative;
+  width: 100vw;
+  margin-left: calc(-50vw + 50%);
+  margin-top: -3rem;
+  margin-bottom: 2rem;
+  overflow: hidden;
+  padding-top: 30%; // % of the page column width: the original banner height
+
+  img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+// shorter, and dissolves into the page at both the top and bottom edges
+.home-cover--fade {
+  padding-top: 24%;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 22%, #000 55%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 22%, #000 55%, transparent 100%);
+}
+
+// sits inside the content column with rounded corners, like the thumbnails
+.home-cover--contained {
+  width: 100%;
+  margin-left: 0;
+  margin-top: -1rem;
+  padding-top: 28%;
+  border-radius: 16px;
+}
+
+// banner with the profile photo overlapping its bottom edge
+.home-cover--overlap {
+  padding-top: 24%;
+}
+
+.home-cover--overlap + .home-profile {
+  position: relative;
+  z-index: 2;
+  margin-top: -9rem;
+
+  img.rounded-circle {
+    box-shadow:
+      0 0 0 6px var(--global-bg-color),
+      0 12px 30px rgba(0, 0, 0, 0.25) !important;
+  }
+}
+
+@media (max-width: 575.98px) {
+  // doubled class so this beats the phone layout rule for .home-profile below
+  .home-cover--overlap + .home-profile.home-profile {
+    margin-top: -6rem;
+  }
+}
+
+/* ---------- hero ---------- */
+
+.home-header {
+  .desc {
+    color: var(--global-theme-color);
+    font-size: 1.1rem;
+    font-weight: 500;
+    margin-bottom: 1.75rem;
+  }
+}
+
+.home-profile {
+  margin-top: 0.4rem;
+  margin-bottom: 1rem;
+
+  // the photo file is 1086x1214; crop it square so rounded-circle is a true circle
+  img.rounded-circle {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    object-position: 50% 40%;
+  }
+
+  .profile-social {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    flex-wrap: nowrap;
+    gap: 0.6rem 1.25rem;
+    margin-top: 1.4rem;
+    font-size: 3.2rem;
+    line-height: 1;
+
+    // the Scholar glyph is drawn thinner/smaller than the others; even it out
+    .ai-google-scholar {
+      font-size: 1.15em;
+    }
+
+    a i::before {
+      color: var(--global-text-color-light);
+      transition: color 0.2s ease;
+    }
+
+    a:hover {
+      text-decoration: none;
+
+      i::before {
+        color: var(--global-theme-color);
+      }
+    }
+  }
+}
+
+@media (max-width: 575.98px) {
+  .home-profile.float-right,
+  .home-profile.float-left {
+    float: none !important;
+    width: 100%;
+    margin: 0 auto 1.5rem;
+
+    // photo stays 210px; the icon row gets the full width so it stays on one line
+    figure,
+    .relight-orb {
+      width: 210px;
+      margin: 0 auto;
+    }
+  }
+
+  .home-header {
+    text-align: center;
+  }
+}
+
+/* ---------- section headings ---------- */
+
+.post h2.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  margin: 3rem 0 0.5rem;
+  padding-bottom: 0.45rem;
+  border-bottom: 1px solid var(--global-divider-color);
+  scroll-margin-top: 5rem;
+
+  .section-link {
+    font-size: 0.85rem;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+}
+
+/* ---------- experience / education timeline ---------- */
+
+.home-timeline {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1rem;
+}
+
+.tl-row {
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr);
+  column-gap: 1.25rem;
+  padding: 1.15rem 0;
+  border-bottom: 1px solid var(--global-divider-color);
+
+  &:last-child {
+    border-bottom: none;
+  }
+}
+
+.tl-logo {
+  width: 52px;
+  height: 52px;
+  border-radius: 12px;
+  background: #fff;
+  border: 1px solid var(--global-divider-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 7px;
+
+  img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+  }
+}
+
+html[data-theme="dark"] .tl-logo {
+  background: #f4efe9;
+  border-color: transparent;
+}
+
+.tl-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.15rem 1rem;
+}
+
+.post .tl-title {
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.4;
+  margin: 0;
+}
+
+.tl-org {
+  font-weight: 400;
+  color: var(--global-text-color-light);
+}
+
+.tl-date {
+  font-size: 0.82rem;
+  letter-spacing: 0.03em;
+  color: var(--global-text-color-light);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.tl-items {
+  margin: 0.45rem 0 0;
+  padding-left: 1.1rem;
+  font-weight: 300;
+
+  li {
+    margin: 0.25rem 0;
+    list-style-type: disc;
+  }
+
+  li::marker {
+    color: var(--global-theme-color);
+  }
+}
+
+/* ---------- publications (homepage + publications page) ---------- */
+
+.post h2.section-heading + .publications {
+  margin-top: 0.25rem;
+}
+
+.publications ol.bibliography li .row > .col-sm-8 {
+  @media (min-width: 576px) {
+    flex: 1 1 0;
+    max-width: none;
+  }
+}
+
+.publications ol.bibliography li {
+  margin-bottom: 0;
+  padding: 1.35rem 0;
+  border-bottom: 1px solid var(--global-divider-color);
+
+  &:last-child {
+    border-bottom: none;
+  }
+
+  .abbr {
+    position: relative;
+
+    abbr.badge {
+      width: auto !important;
+      background-color: var(--global-bg-color) !important;
+      color: var(--global-theme-color);
+      border: 1px solid var(--global-divider-color);
+      color: var(--global-theme-color) !important;
+      border-radius: 999px !important;
+      padding: 0.25rem 0.6rem;
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+
+      a,
+      div {
+        color: var(--global-theme-color);
+      }
+    }
+  }
+
+  // venue tag sits on the thumbnail's corner when there is one
+  .abbr:has(.preview) abbr.badge {
+    position: absolute;
+    top: 0.5rem;
+    left: calc(15px + 0.5rem);
+    z-index: 2;
+    margin: 0;
+    background-color: rgba(255, 255, 255, 0.92) !important;
+    border-color: transparent;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.15);
+    color: var(--home-accent-on-white) !important;
+
+    a,
+    div {
+      color: var(--home-accent-on-white) !important;
+    }
+  }
+
+  .preview {
+    border-radius: 10px !important;
+    box-shadow: none !important;
+    border: 1px solid var(--global-divider-color);
+    transition:
+      transform 0.25s ease,
+      box-shadow 0.25s ease;
+  }
+
+  &:hover .preview {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.14) !important;
+  }
+
+  .title {
+    font-weight: 600;
+    font-size: 1.05rem;
+    line-height: 1.4;
+    margin-bottom: 0.2rem;
+  }
+
+  .author {
+    font-size: 0.95rem;
+  }
+
+  .periodical {
+    font-size: 0.92rem;
+    color: var(--global-text-color-light);
+  }
+
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-top: 0.65rem;
+
+    a.btn {
+      margin: 0;
+      padding: 0.2rem 0.8rem;
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.01em;
+      text-transform: none;
+      color: var(--global-theme-color);
+      border: 1px solid color-mix(in srgb, var(--global-theme-color) 45%, transparent);
+      border-radius: 999px;
+      box-shadow: none;
+      transition:
+        color 0.2s ease,
+        border-color 0.2s ease,
+        background-color 0.2s ease;
+
+      &:hover {
+        color: var(--global-theme-color);
+        border-color: var(--global-theme-color);
+        background-color: color-mix(in srgb, var(--global-theme-color) 8%, transparent);
+      }
+    }
+  }
+}
+
+// phones: keep thumbnails thumbnail-sized instead of full-width
+@media (max-width: 575.98px) {
+  .publications ol.bibliography li .abbr {
+    max-width: 200px;
+    margin-bottom: 0.75rem;
+  }
+}
+
+// trim the empty band under each entry left by the thumbnail's figure margin
+.publications ol.bibliography li .abbr figure {
+  margin-bottom: 0;
+}

@@ -3,50 +3,17 @@ layout: default
 ---
 <div class="post">
 
-  <!-- Cover Image -->
-{% if page.cover_image %}
-      {% assign cover_image_path = page.cover_image | prepend: 'assets/img/' %}
-      <div
-        style="
-          position: relative;
-          width: 100vw;
-          margin-left: calc(-50vw + 50%);
-          margin-top: -3rem;
-          margin-bottom: 2rem;
-          overflow: hidden;
-          padding-top: 30%; /* 9/16 = 0.5625 aspect ratio */
-        "
-      >
-        <img
-          src="{{ cover_image_path }}"
-          alt="Cover Image"
-          style="
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-          "
-        />
-      </div>
-    {% endif %}
+  <!-- Cover Image: style set by cover_style in the page front matter (banner | fade | contained | overlap) -->
+  {% if page.cover_image %}
+    {% assign cover_image_path = page.cover_image | prepend: 'assets/img/' %}
+    <div class="home-cover home-cover--{{ page.cover_style | default: 'banner' }}">
+      <img src="{{ cover_image_path | relative_url }}" alt="" />
+    </div>
+  {% endif %}
 
-  <header class="post-header">
-    <h1 class="post-title">
-      {% if site.title == 'blank' %}
-        <span class="font-weight-bold">{{ site.first_name }}</span> {{ site.middle_name }}
-        {{ site.last_name }}
-      {% else %}
-        {{ site.title }}
-      {% endif %}
-    </h1>
-    <p class="desc">{{ page.subtitle }}</p>
-  </header>
-
-  <article>
+    <!-- Profile: placed before the header so the photo sits level with the name -->
     {% if page.profile %}
-      <div class="profile float-{% if page.profile.align == 'left' %}left{% else %}right{% endif %}">
+      <div class="profile home-profile float-{% if page.profile.align == 'left' %}left{% else %}right{% endif %}">
         {% if page.profile.image %}
           {% assign profile_image_path = page.profile.image | prepend: 'assets/img/' %}
           {% if page.profile.image_circular %}
@@ -67,9 +34,25 @@ layout: default
         {% if page.profile.more_info %}
           <div class="more-info">{{ page.profile.more_info }}</div>
         {% endif %}
+        {% if page.social %}
+          <div class="profile-social">{% include social.liquid %}</div>
+        {% endif %}
       </div>
     {% endif %}
 
+  <header class="post-header home-header">
+    <h1 class="post-title">
+      {% if site.title == 'blank' %}
+        <span class="font-weight-bold">{{ site.first_name }}</span> {{ site.middle_name }}
+        {{ site.last_name }}
+      {% else %}
+        {{ site.title }}
+      {% endif %}
+    </h1>
+    <p class="desc">{{ page.subtitle }}</p>
+  </header>
+
+  <article>
     <div class="clearfix">{{ content }}</div>
 
     <!-- News -->
@@ -96,8 +79,8 @@ layout: default
       {% include selected_papers.liquid %}
     {% endif %}
 
-    <!-- Social -->
-    {% if page.social %}
+    <!-- Social: now shown under the profile photo; set social_bottom: true to also show the large row here -->
+    {% if page.social_bottom %}
       <div class="social">
         <div class="contact-icons">{% include social.liquid %}</div>
         <div class="contact-note">{{ site.contact_note }}</div>
