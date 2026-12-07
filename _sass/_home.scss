@@ -193,7 +193,7 @@ html[data-theme="dark"] {
 
 .tl-row {
   display: grid;
-  grid-template-columns: 52px minmax(0, 1fr);
+  grid-template-columns: 56px minmax(0, 1fr);
   column-gap: 1.25rem;
   padding: 1.15rem 0;
   border-bottom: 1px solid var(--global-divider-color);
@@ -204,15 +204,15 @@ html[data-theme="dark"] {
 }
 
 .tl-logo {
-  width: 52px;
-  height: 52px;
-  border-radius: 12px;
+  width: 56px;
+  height: 56px;
+  border-radius: 13px;
   background: #fff;
   border: 1px solid var(--global-divider-color);
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 7px;
+  padding: 8px;
 
   img {
     max-width: 100%;
@@ -221,8 +221,13 @@ html[data-theme="dark"] {
   }
 }
 
+// wide wordmarks (Amazon) get less padding so they read as large as the square logos
+.tl-logo:has(img[src*="amazon"]) {
+  padding: 4px;
+}
+
 html[data-theme="dark"] .tl-logo {
-  background: #f4efe9;
+  background: #fff;
   border-color: transparent;
 }
 
