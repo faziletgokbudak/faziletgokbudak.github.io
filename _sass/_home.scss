@@ -331,13 +331,26 @@ html[data-theme="dark"] .tl-logo {
     }
   }
 
+  // every thumbnail in the same square box; photos fill it, wide/labelled images opt into contain
   .preview {
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
     border-radius: 10px !important;
     box-shadow: none !important;
     border: 1px solid var(--global-divider-color);
     transition:
       transform 0.25s ease,
       box-shadow 0.25s ease;
+  }
+
+  .preview.preview-contain {
+    object-fit: contain;
+    background: #fff;
+  }
+
+  .preview.preview-contain-dark {
+    object-fit: contain;
+    background: #3f3f41;
   }
 
   &:hover .preview {
