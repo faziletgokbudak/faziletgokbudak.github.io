@@ -3,10 +3,11 @@ layout: default
 ---
 <div class="post">
 
-  <!-- Cover Image: style set by cover_style in the page front matter (banner | fade | contained | overlap) -->
+  <!-- Cover Image: style set by cover_style in the page front matter (banner | fade | contained | overlap); styles combine, e.g. "overlap column" -->
   {% if page.cover_image %}
     {% assign cover_image_path = page.cover_image | prepend: 'assets/img/' %}
-    <div class="home-cover home-cover--{{ page.cover_style | default: 'banner' }}">
+    {% assign cover_styles = page.cover_style | default: 'banner' | split: ' ' %}
+    <div class="home-cover{% for s in cover_styles %} home-cover--{{ s }}{% endfor %}">
       <img src="{{ cover_image_path | relative_url }}" alt="" />
     </div>
   {% endif %}

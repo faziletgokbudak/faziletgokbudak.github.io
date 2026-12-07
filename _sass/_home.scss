@@ -33,10 +33,13 @@ html[data-theme="dark"] {
 
 /* ---------- cover photo ---------- */
 
+// full-bleed without calc(): the production minifier strips the spaces around
+// "+" inside calc(), which makes the whole declaration invalid on the live site
 .home-cover {
   position: relative;
+  left: 50%;
   width: 100vw;
-  margin-left: calc(-50vw + 50%);
+  margin-left: -50vw;
   margin-top: -3rem;
   margin-bottom: 2rem;
   overflow: hidden;
@@ -60,11 +63,29 @@ html[data-theme="dark"] {
 
 // sits inside the content column with rounded corners, like the thumbnails
 .home-cover--contained {
+  left: 0;
   width: 100%;
   margin-left: 0;
   margin-top: -1rem;
   padding-top: 28%;
   border-radius: 16px;
+}
+
+// cut to the text column with rounded corners like the thumbnails, zoomed in
+// on the photo (drawn 1.35x the column width) and framed on the balloon
+// cluster, which sits right of centre in baloonview.JPG (poles at ~20% / ~91%)
+.home-cover--column {
+  left: 0;
+  width: 100%;
+  margin-left: 0;
+  margin-top: -1rem;
+  border-radius: 16px;
+
+  img {
+    left: -25%;
+    width: 135%;
+    object-position: 50% 50.5%; // balances the sun glare at the top against the balloon tops
+  }
 }
 
 // banner with the profile photo overlapping its bottom edge
@@ -77,10 +98,11 @@ html[data-theme="dark"] {
   z-index: 2;
   margin-top: -9rem;
 
+  // the ring is a border (inside the photo's box) rather than a spread shadow,
+  // so the photo's outer edge lines up with the banner and the text column
   img.rounded-circle {
-    box-shadow:
-      0 0 0 6px var(--global-bg-color),
-      0 12px 30px rgba(0, 0, 0, 0.25) !important;
+    border: 6px solid var(--global-bg-color);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25) !important;
   }
 }
 
@@ -88,6 +110,22 @@ html[data-theme="dark"] {
   // doubled class so this beats the phone layout rule for .home-profile below
   .home-cover--overlap + .home-profile.home-profile {
     margin-top: -6rem;
+  }
+
+  // phones: the column crop is a thin strip behind the centred photo there,
+  // so fall back to the plain full-bleed banner
+  .home-cover--column {
+    left: 50%;
+    width: 100vw;
+    margin-left: -50vw;
+    margin-top: -3rem;
+    border-radius: 0;
+
+    img {
+      left: 0;
+      width: 100%;
+      object-position: 50% 50%;
+    }
   }
 }
 
@@ -322,7 +360,7 @@ html[data-theme="dark"] .tl-logo {
   .abbr:has(.preview) abbr.badge {
     position: absolute;
     top: 0.5rem;
-    left: calc(15px + 0.5rem);
+    left: 23px; // 15px column gutter + 0.5rem (no calc: see .home-cover)
     z-index: 2;
     margin: 0;
     background-color: rgba(255, 255, 255, 0.92) !important;

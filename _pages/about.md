@@ -4,7 +4,7 @@ title: about
 permalink: /
 subtitle: Postdoctoral Researcher at the University of Cambridge
 cover_image: baloonview.JPG
-cover_style: overlap # banner | fade | contained | overlap
+cover_style: overlap column # banner | fade | contained | overlap | column; styles combine (column falls back to full width on phones)
 
 profile:
   align: right
