@@ -367,6 +367,17 @@ ul.task-list input[type="checkbox"] {
   }
 }
 
+// theme icons are inline SVGs sized like the icon-font glyphs they replace
+#light-toggle i {
+  line-height: 1;
+}
+
+#light-toggle svg {
+  display: block;
+  width: 1em;
+  height: 1em;
+}
+
 // Social (bottom)
 
 .social {

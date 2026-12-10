@@ -14,7 +14,8 @@
     {% if site.imagemagick.enabled %}
       <source
         class="responsive-img-srcset"
-        srcset="{% for i in site.imagemagick.widths %}{{ img_path | relative_url }}-{{ i }}.webp {{i}}w,{% endfor %}"
+        {% comment %} max_width (optional) leaves out the larger copies, e.g. for small thumbnails {% endcomment %}
+        srcset="{% for i in site.imagemagick.widths %}{% if include.max_width and i > include.max_width %}{% continue %}{% endif %}{{ img_path | relative_url }}-{{ i }}.webp {{i}}w,{% endfor %}"
         {% if include.sizes %}
           sizes="{{include.sizes}}"
         {% else %}

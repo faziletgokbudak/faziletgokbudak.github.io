@@ -7,8 +7,29 @@ layout: default
   {% if page.cover_image %}
     {% assign cover_image_path = page.cover_image | prepend: 'assets/img/' %}
     {% assign cover_styles = page.cover_style | default: 'banner' | split: ' ' %}
+    {% comment %}
+      Responsive cover: the build makes -480/-800/-1400.webp copies of the photo; a hand-made
+      <name>-2400.webp, if present, covers retina desktops. The original is only a fallback.
+    {% endcomment %}
+    {% assign cover_base = cover_image_path | split: '.' | first %}
+    {% assign cover_large_path = '/' | append: cover_base | append: '-2400.webp' %}
+    {% assign cover_large = site.static_files | where: 'path', cover_large_path | first %}
+    {% if cover_styles contains 'column' %}
+      {% comment %} drawn at 1.35x the 900px column; full width on phones {% endcomment %}
+      {% assign cover_sizes = '(max-width: 575.98px) 100vw, (min-width: 930px) 1215px, 135vw' %}
+    {% elsif cover_styles contains 'contained' %}
+      {% assign cover_sizes = '(min-width: 930px) 900px, 100vw' %}
+    {% else %}
+      {% assign cover_sizes = '100vw' %}
+    {% endif %}
     <div class="home-cover{% for s in cover_styles %} home-cover--{{ s }}{% endfor %}">
-      <img src="{{ cover_image_path | relative_url }}" alt="" />
+      <img
+        src="{{ cover_image_path | relative_url }}"
+        srcset="{% if site.imagemagick.enabled %}{% for w in site.imagemagick.widths %}{{ cover_base | relative_url }}-{{ w }}.webp {{ w }}w, {% endfor %}{% endif %}{% if cover_large %}{{ cover_large_path | relative_url }} 2400w{% else %}{{ cover_image_path | relative_url }} 3000w{% endif %}"
+        sizes="{{ cover_sizes }}"
+        fetchpriority="high"
+        alt=""
+      >
     </div>
   {% endif %}
 
