@@ -10,6 +10,8 @@ profile:
   align: right
   image: profile_pic.jpg
   image_circular: true # crops the image to make it circular
+  video: profile_relight_light # assets/video/profile_relight_light.*: relit photo, cut out on white (light mode); remove to go back to the photo
+  video_dark: profile_relight_dark # assets/video/profile_relight_dark.*: same, on black (dark mode)
   more_info: >
     
 

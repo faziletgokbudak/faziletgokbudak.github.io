@@ -48,6 +48,82 @@ layout: default
               <canvas id="relight-gl"></canvas>
               <img class="relight-fallback-img {{ profile_image_class }}" src="{{ profile_image_path | relative_url }}" alt="{{ page.profile.image }}" />
             </div>
+          {% elsif page.profile.video %}
+            {% comment %}
+              Video shown in the same circle as the photo. Files share the name in assets/video/:
+              -poster.webp (first frame) plus any of .mov (HEVC + alpha, Safari), .webm (VP9 + alpha),
+              .mp4 (H.264, plain); the browser plays the first of these it supports.
+              profile.video_dark, if set, names a second set of files for dark mode. The script below
+              picks the set for the current theme and switches when the theme does, keeping its
+              place in the loop (both sets should have the same length).
+            {% endcomment %}
+            <div class="profile-video">
+              <video
+                id="profile-video"
+                class="{{ profile_image_class }}"
+                width="720"
+                height="720"
+                autoplay
+                muted
+                loop
+                playsinline
+                preload="auto"
+                aria-label="Profile photo, relit under changing lighting"
+              ></video>
+            </div>
+            {% assign profile_video_names = page.profile.video | append: ',' | append: page.profile.video_dark | split: ',' %}
+            <script>
+              (function () {
+                var video = document.getElementById("profile-video");
+                var root = document.documentElement;
+                var sets = {};
+                {% for profile_video_name in profile_video_names %}
+                  {% assign profile_video_base = profile_video_name | prepend: 'assets/video/' | relative_url %}
+                  {% assign profile_video_path = profile_video_name | prepend: '/assets/video/' %}
+                  sets["{% if forloop.first %}light{% else %}dark{% endif %}"] = {
+                    poster: "{{ profile_video_base }}-poster.webp",
+                    sources: [
+                      {% assign profile_video_file = profile_video_path | append: '.mov' %}
+                      {% assign profile_video_found = site.static_files | where: 'path', profile_video_file | first %}
+                      {% if profile_video_found %}["{{ profile_video_base }}.mov", 'video/quicktime; codecs="hvc1"'],{% endif %}
+                      {% assign profile_video_file = profile_video_path | append: '.webm' %}
+                      {% assign profile_video_found = site.static_files | where: 'path', profile_video_file | first %}
+                      {% if profile_video_found %}["{{ profile_video_base }}.webm", "video/webm"],{% endif %}
+                      {% assign profile_video_file = profile_video_path | append: '.mp4' %}
+                      {% assign profile_video_found = site.static_files | where: 'path', profile_video_file | first %}
+                      {% if profile_video_found %}["{{ profile_video_base }}.mp4", "video/mp4"],{% endif %}
+                    ],
+                  };
+                {% endfor %}
+                var shown;
+                function show() {
+                  var set = (root.getAttribute("data-theme") === "dark" && sets.dark) || sets.light;
+                  if (set === shown) return;
+                  var resumeAt = shown ? video.currentTime : 0;
+                  shown = set;
+                  video.poster = set.poster;
+                  while (video.firstChild) video.removeChild(video.firstChild);
+                  set.sources.forEach(function (s) {
+                    var source = document.createElement("source");
+                    source.src = s[0];
+                    source.type = s[1];
+                    video.appendChild(source);
+                  });
+                  video.load();
+                  if (resumeAt) {
+                    video.addEventListener("loadedmetadata", function () { video.currentTime = resumeAt % video.duration; }, { once: true });
+                  }
+                }
+                video.muted = true; // some browsers only autoplay when the property, not just the attribute, is set
+                if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+                  video.removeAttribute("autoplay");
+                }
+                show();
+                if (sets.dark) {
+                  new MutationObserver(show).observe(root, { attributes: true, attributeFilter: ["data-theme"] });
+                }
+              })();
+            </script>
           {% else %}
             {% capture sizes %}(min-width: {{site.max_width}}) {{ site.max_width | minus: 30 | times: 0.3}}px, (min-width: 576px) 30vw, 95vw"{% endcapture %}
             {% include figure.liquid loading="eager" path=profile_image_path class=profile_image_class sizes=sizes alt=page.profile.image cache_bust=true %}

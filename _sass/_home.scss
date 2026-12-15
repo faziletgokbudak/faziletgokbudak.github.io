@@ -100,8 +100,12 @@ html[data-theme="dark"] {
 
   // the ring is a border (inside the photo's box) rather than a spread shadow,
   // so the photo's outer edge lines up with the banner and the text column
-  img.rounded-circle {
+  img.rounded-circle,
+  video.rounded-circle {
     border: 6px solid var(--global-bg-color);
+  }
+
+  img.rounded-circle {
     box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25) !important;
   }
 }
@@ -145,11 +149,28 @@ html[data-theme="dark"] {
   margin-bottom: 1rem;
 
   // the photo file is 1086x1214; crop it square so rounded-circle is a true circle
-  img.rounded-circle {
+  img.rounded-circle,
+  video.rounded-circle {
     width: 100%;
     aspect-ratio: 1 / 1;
     object-fit: cover;
     object-position: 50% 40%;
+  }
+
+  // profile.video in about.md: the cut-out (transparent video, cut square from the same spot
+  // as the photo) in a circle of the page's own colour, shaded towards the rim so the circle
+  // reads on the page; the inset shading is drawn behind the video, so it never covers her
+  .profile-video {
+    margin-bottom: 1rem; // same gap to the icons as the photo's figure
+
+    video {
+      display: block;
+      height: auto;
+      background: var(--global-bg-color);
+      box-shadow:
+        inset 0 0 44px rgba(0, 0, 0, 0.18),
+        0 12px 30px rgba(0, 0, 0, 0.25) !important;
+    }
   }
 
   .profile-social {
@@ -191,7 +212,8 @@ html[data-theme="dark"] {
 
     // photo stays 210px; the icon row gets the full width so it stays on one line
     figure,
-    .relight-orb {
+    .relight-orb,
+    .profile-video {
       width: 210px;
       margin: 0 auto;
     }
@@ -262,6 +284,12 @@ html[data-theme="dark"] {
 // wide wordmarks (Amazon) get less padding so they read as large as the square logos
 .tl-logo:has(img[src*="amazon"]) {
   padding: 4px;
+}
+
+// a touch lighter than the near-black page, so the circle's lower edge still shows
+// (the same rim shading applies)
+html[data-theme="dark"] .home-profile .profile-video video {
+  background: #1a1a1a;
 }
 
 html[data-theme="dark"] .tl-logo {
