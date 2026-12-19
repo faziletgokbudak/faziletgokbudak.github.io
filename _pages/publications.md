@@ -16,6 +16,8 @@ nav_anchor: /#research
 
 <div class="publications">
 
+{% include ongoing_work.liquid %}
+
 {% bibliography %}
 
 </div>

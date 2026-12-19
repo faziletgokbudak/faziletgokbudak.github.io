@@ -1,0 +1,8 @@
+# Cards above the papers in the homepage research section and at the top of the publications page:
+# preview, title, optional one-line description and note (markdown). No authors, venue or links.
+# preview lives in assets/img/publication_preview/; an .mp4/.webm plays as a silent loop (poster: optional first frame),
+# anything else (GIF, JPG, PNG) is shown like the paper thumbnails.
+- title: PhenoEye.v2
+  description: Digital Twin Reconstruction for Agritech Phenotyping
+  note: Funded by [Ceres Agri-Tech](https://www.ceresagritech.org/)
+  preview: phenoeye-v2-orbit.gif

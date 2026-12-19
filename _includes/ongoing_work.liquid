@@ -1,0 +1,47 @@
+{% comment %} Cards from _data/ongoing_work.yml (homepage research section + publications page): preview, title, optional description and note; no authors or venue. Not in papers.bib {% endcomment %}
+{% if site.data.ongoing_work %}
+  <ol class="bibliography ongoing-work">
+    {% for item in site.data.ongoing_work %}
+      <li>
+        <div class="row">
+          <div class="col col-sm-2 abbr">
+            {% assign item_path = item.preview | prepend: '/assets/img/publication_preview/' %}
+            {% assign item_ext = item.preview | split: '.' | last | downcase %}
+            {% if item_ext == 'mp4' or item_ext == 'webm' %}
+              <figure>
+                <video
+                  class="preview z-depth-1 rounded"
+                  src="{{ item_path | relative_url }}"
+                  {% if item.poster %}
+                    poster="{{ item.poster | prepend: '/assets/img/publication_preview/' | relative_url }}"
+                  {% endif %}
+                  autoplay
+                  loop
+                  muted
+                  playsinline
+                  aria-label="{{ item.title }}"
+                ></video>
+              </figure>
+            {% else %}
+              {%
+                include figure.liquid
+                loading="eager"
+                path=item_path
+                sizes = "(max-width: 575.98px) 200px, 125px"
+                max_width=480
+                class="preview z-depth-1 rounded"
+                zoomable=true
+                alt=item.title
+              %}
+            {% endif %}
+          </div>
+          <div class="col-sm-8">
+            <div class="title">{{ item.title }}</div>
+            {% if item.description %}<div class="summary">{{ item.description }}</div>{% endif %}
+            {% if item.note %}<div class="periodical">{{ item.note | markdownify | remove: '<p>' | remove: '</p>' | strip }}</div>{% endif %}
+          </div>
+        </div>
+      </li>
+    {% endfor %}
+  </ol>
+{% endif %}

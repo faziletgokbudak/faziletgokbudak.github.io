@@ -187,6 +187,10 @@
     <div class="periodical">
       {{ entry.note | strip }}
     </div>
+    {% comment %} tldr={...}: one plain-language line for non-specialists {% endcomment %}
+    {% if entry.tldr %}
+      <div class="summary tldr">{{ entry.tldr }}</div>
+    {% endif %}
 
     <!-- Links/Buttons -->
     <div class="links">

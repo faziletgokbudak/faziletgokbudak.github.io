@@ -436,8 +436,14 @@ html[data-theme="dark"] .tl-logo {
     margin-bottom: 0.2rem;
   }
 
-  .author {
+  .author,
+  .summary {
     font-size: 0.95rem;
+  }
+
+  // paper one-liner sits under the venue line
+  .summary.tldr {
+    margin-top: 0.3rem;
   }
 
   .periodical {
@@ -474,6 +480,23 @@ html[data-theme="dark"] .tl-logo {
       }
     }
   }
+}
+
+// ongoing-work cards sit in their own list above the papers (_includes/ongoing_work.liquid)
+.publications ol.bibliography.ongoing-work {
+  margin-bottom: 0;
+
+  // looping video previews fill the same square box as the GIF thumbnails
+  video.preview {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+}
+
+// homepage: divider between the cards and the papers (the publications page's year heading has its own)
+.publications ol.bibliography.ongoing-work + ol.bibliography {
+  border-top: 1px solid var(--global-divider-color);
 }
 
 // phones: keep thumbnails thumbnail-sized instead of full-width
